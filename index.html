@@ -4,28 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>lomeloShop</title>
-    <link rel="stylesheet" href="style.css?v=4.6">
+    <link rel="stylesheet" href="style.css?v=8.0">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     
     <style>
         #loadIndicator {
             position: fixed;
             top: 10px;
-            left: 10px;
-            background: red;
+            right: 10px;
+            background: green;
             color: white;
             padding: 5px 10px;
             border-radius: 5px;
             z-index: 99999;
             font-size: 12px;
-        }
-        #loadIndicator.loaded {
-            background: green;
+            font-weight: bold;
         }
     </style>
 </head>
 <body>
-    <div id="loadIndicator">Script NOT loaded</div>
+    <div id="loadIndicator">v8.0 ✓</div>
     
     <!-- Главная страница -->
     <div id="homePage" class="page active">
@@ -659,6 +657,6 @@
         <p id="loaderText">Обработка платежа...</p>
     </div>
 
-    <script src="script.js?v=4.6"></script>
+    <script src="script.js?v=8.0"></script>
 </body>
 </html>

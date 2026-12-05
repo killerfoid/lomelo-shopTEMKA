@@ -2,7 +2,17 @@
 // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
 // ═══════════════════════════════════════════════════════════
 
-console.log('=== script.js LOADED v4.3 ===');
+console.log('=== script.js LOADED v4.5 ===');
+
+// Индикатор загрузки
+setTimeout(() => {
+    const indicator = document.getElementById('loadIndicator');
+    if (indicator) {
+        indicator.textContent = 'Script LOADED v4.5';
+        indicator.className = 'loaded';
+        setTimeout(() => indicator.remove(), 3000);
+    }
+}, 100);
 
 let tg = window.Telegram?.WebApp;
 

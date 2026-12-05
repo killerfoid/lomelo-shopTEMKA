@@ -46,7 +46,7 @@ let sbpData = {};
 let uploadedFile = null;
 
 // URL API сервера
-const API_URL = 'http://45.194.66.141:8888';
+const API_URL = 'https://barnes-represent-resolutions-layers.trycloudflare.com';
 
 console.log('TG WebApp object:', tg);
 console.log('Window.Telegram:', window.Telegram);

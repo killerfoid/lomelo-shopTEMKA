@@ -2,7 +2,6 @@
 // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
 // ═══════════════════════════════════════════════════════════
 
-const API_URL = 'https://vincent-quarters-movement-separation.trycloudflare.com';
 console.log('=== script.js LOADED v4.6 ===');
 
 // Индикатор загрузки
@@ -47,7 +46,7 @@ let sbpData = {};
 let uploadedFile = null;
 
 // URL API сервера
-const API_URL = 'https://barnes-represent-resolutions-layers.trycloudflare.com';
+const API_URL = 'https://ewnsx-45-194-66-141.free.pinggy.net';
 
 console.log('TG WebApp object:', tg);
 console.log('Window.Telegram:', window.Telegram);
@@ -788,9 +787,19 @@ document.addEventListener('DOMContentLoaded', () => {
 async function loadTopupMethods() {
     try {
         // Загружаем доступные методы оплаты из API
+        console.log('Fetching payment methods from:', `${API_URL}/api/payment-methods`);
         const response = await fetch(`${API_URL}/api/payment-methods`);
-        const methods = await response.json();
+        console.log('Payment methods response:', response);
+        console.log('Response status:', response.status);
+        console.log('Response ok:', response.ok);
         
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error('Response error body:', errorText);
+            throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+        
+        const methods = await response.json();
         console.log('Payment methods from API:', methods);
         
         const container = document.getElementById('topupMethodsList');
@@ -852,8 +861,11 @@ async function loadTopupMethods() {
         
     } catch (error) {
         console.error('Error loading payment methods:', error);
+        console.error('Error name:', error.name);
+        console.error('Error message:', error.message);
+        console.error('Error stack:', error.stack);
         const container = document.getElementById('topupMethodsList');
-        container.innerHTML = '<p style="text-align: center; padding: 2rem; color: #ff5555;">Ошибка загрузки способов оплаты</p>';
+        container.innerHTML = `<p style="text-align: center; padding: 2rem; color: #ff5555;">Ошибка загрузки способов оплаты<br><br>${error.name}: ${error.message}<br><br>API: ${API_URL}<br><br>Проверьте консоль (F12) для деталей</p>`;
     }
 }
 
@@ -1088,26 +1100,41 @@ function processSbpTopup() {
 // ═══════════════════════════════════════════════════════════
 
 async function loadShopProducts() {
+    const shopContainer = document.querySelector('#shopPage .product-grid') || document.querySelector('#shopPage .container');
+    if (!shopContainer) {
+        console.error('Shop container not found');
+        return;
+    }
+    
+    shopContainer.innerHTML = '<p style="text-align:center;color:#fff;padding:2rem;">Загрузка товаров...</p>';
+    
     try {
+        console.log('Fetching products from:', `${API_URL}/api/products`);
         const response = await fetch(`${API_URL}/api/products`);
+        console.log('Response received:', response);
+        console.log('Response status:', response.status);
+        console.log('Response ok:', response.ok);
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error('Response error body:', errorText);
+            throw new Error(`HTTP ${response.status}: ${errorText}`);
+        }
+        
         const data = await response.json();
+        console.log('Products data:', data);
         
         if (data.products && data.products.length > 0) {
             renderShopProducts(data.products, data.categories);
         } else {
-            // Показываем сообщение что товаров нет
-            const shopContainer = document.querySelector('#shopPage .container');
-            if (shopContainer) {
-                shopContainer.innerHTML = '<p style="text-align: center; padding: 2rem; color: #888;">Товары временно отсутствуют</p>';
-            }
+            shopContainer.innerHTML = '<p style="text-align: center; padding: 2rem; color: #888;">Товары временно отсутствуют</p>';
         }
     } catch (error) {
         console.error('Ошибка загрузки товаров:', error);
-        // Показываем ошибку
-        const shopContainer = document.querySelector('#shopPage .container');
-        if (shopContainer) {
-            shopContainer.innerHTML = '<p style="text-align: center; padding: 2rem; color: #ff5555;">Ошибка загрузки товаров</p>';
-        }
+        console.error('Error name:', error.name);
+        console.error('Error message:', error.message);
+        console.error('Error stack:', error.stack);
+        shopContainer.innerHTML = `<p style="text-align: center; padding: 2rem; color: #ff5555;">Ошибка загрузки товаров<br><br>${error.name}: ${error.message}<br><br>API: ${API_URL}<br><br>Проверьте консоль (F12) для деталей</p>`;
     }
 }
 

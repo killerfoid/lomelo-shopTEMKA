@@ -973,8 +973,6 @@ function processUsdtTopup() {
 // ПОПОЛНЕНИЕ ЧЕРЕЗ СБП
 // ═══════════════════════════════════════════════════════════
 
-let sbpReceiptFile = null;
-
 function handleReceiptUpload(event) {
     const file = event.target.files[0];
     if (!file) return;

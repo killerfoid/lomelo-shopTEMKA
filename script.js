@@ -46,7 +46,7 @@ let sbpData = {};
 let uploadedFile = null;
 
 // URL API сервера
-const API_URL = 'https://ewnsx-45-194-66-141.free.pinggy.net';
+const API_URL = 'https://lomelobot.duckdns.org';
 
 console.log('TG WebApp object:', tg);
 console.log('Window.Telegram:', window.Telegram);

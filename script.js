@@ -2,6 +2,7 @@
 // ИНИЦИАЛИЗАЦИЯ TELEGRAM WEB APP
 // ═══════════════════════════════════════════════════════════
 
+const API_URL = 'https://vincent-quarters-movement-separation.trycloudflare.com';
 console.log('=== script.js LOADED v4.6 ===');
 
 // Индикатор загрузки
